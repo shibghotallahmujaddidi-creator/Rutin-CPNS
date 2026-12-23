@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rutin 60 CPNS</title>
+<meta name="claude:search" content="Aplikasi rutinitas belajar 60 menit per hari untuk tes SKD CPNS 2026 formasi dosen. Berisi misi harian dengan timer, latihan TWK, TIU, dan TKP, simulasi CAT, pengulangan soal salah, dan grafik skor. Tampilannya bergaya liquid glass: panel kaca tembus pandang di atas latar merah muda, jingga, dan biru.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ad0f4c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7dfe9,#160a18);--ink:light-dark(#250f1c,#fdf1f7);--mut:light-dark(#5b3f50,#dabccc);--pk:light-dark(#ad0f4c,#ff93bd);--on:light-dark(#fff,#33081c);--tint:light-dark(#ad0f4c1c,#ffffff1c);--line:light-dark(#ad0f4c38,#ffffff33);--ok:light-dark(#075e50,#7be3cd);--glass:light-dark(#ffffff94,#2412268c);--cell:light-dark(#ffffff7a,#ffffff14);--hi:light-dark(#fffffff2,#ffffff80);--lo:light-dark(#ffffff80,#ffffff24);--sh:light-dark(#7a1f4a38,#00000080);--b1:light-dark(#ff86b6,#b0185a);--b2:light-dark(#ffb571,#a8480f);--b3:light-dark(#6fcaff,#0a659c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1080px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em}h2{font-size:24px;line-height:1.2;font-weight:800}h3{font-size:17px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:1.5px solid var(--pk);background:none;color:var(--pk);border-radius:999px;padding:8px 18px;font-weight:700}
+button.p{background:var(--pk);color:var(--on)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.m{color:var(--mut)}.s{font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}[hidden]{display:none!important}
+.gl{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border-radius:32px;box-shadow:inset 1.5px 1.5px 1px var(--hi),inset -1px -1px 1px var(--lo),inset 0 0 22px var(--lo),0 18px 44px -14px var(--sh)}
+@media (prefers-reduced-transparency:reduce){:root{--glass:light-dark(#fff8fb,#2a162b)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:light-dark(#fff8fb,#2a162b)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.sky{position:fixed;inset:-10vh 0;z-index:-1;background:radial-gradient(circle at 12% 14%,var(--b1) 0,transparent 42%),radial-gradient(circle at 92% 30%,var(--b3) 0,transparent 44%),radial-gradient(circle at 24% 88%,var(--b3) 0,transparent 38%),radial-gradient(circle at 84% 92%,var(--b2) 0,transparent 46%),radial-gradient(circle at 56% 48%,var(--b2) 0,transparent 26%),var(--bg)}
+.sky i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffffffb3 0,#ffffff1a 34%,transparent 60%),linear-gradient(150deg,var(--b1),var(--b2));box-shadow:inset -10px -14px 34px #ffffff40}
+.sky i:nth-child(1){width:210px;height:210px;right:4%;top:15%}.sky i:nth-child(2){width:130px;height:130px;left:3%;top:52%;background:radial-gradient(circle at 32% 26%,#ffffffb3 0,#ffffff1a 34%,transparent 60%),linear-gradient(150deg,var(--b3),var(--b1))}.sky i:nth-child(3){width:270px;height:270px;right:14%;bottom:4%}
+nav{position:sticky;top:10px;z-index:3;margin:12px auto 0;width:min(620px,calc(100% - 20px))}
+nav.gl{border-radius:999px;-webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8)}
+nav.lens{backdrop-filter:url(#lens) blur(5px) saturate(1.7)}
+#nav{position:relative;display:flex;justify-content:space-between;padding:5px;overflow-x:auto;scrollbar-width:none;border-radius:999px}
+#nav button{border:0;background:none;box-shadow:none;color:var(--ink);padding:10px clamp(8px,2.4vw,20px);flex:1 0 auto;font-size:clamp(14px,3.8vw,16px);z-index:1;transition:color .25s}#nav button[aria-current=page]{color:var(--on)}
+#drop{position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:999px;background:var(--pk);box-shadow:inset 1px 2px 2px #ffffff8c,inset -1px -2px 5px #ffffff40,0 5px 14px -4px var(--pk);transition:transform .5s cubic-bezier(.3,1.45,.5,1),width .42s cubic-bezier(.3,1.3,.5,1)}
+main{padding-block:18px 56px}section{display:grid;gap:22px}#app{padding:clamp(18px,4vw,34px)}#sync{padding-inline:12px}
+button{box-shadow:inset 1px 1.5px 1px var(--hi),0 4px 12px -6px var(--sh);background:var(--cell);border-color:var(--line);transition:transform .18s}button.p{border-color:transparent;box-shadow:inset 1px 2px 2px #ffffff80,inset -1px -2px 5px #ffffff33,0 8px 18px -8px var(--pk)}button:not(:disabled):active{transform:scale(.96)}
+</style>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage id="lensmap" result="m" x="0" y="0" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<nav class="gl" aria-label="Menu"><div id="nav"><span id="drop"></span><button data-v="hari" aria-current="page">Hari ini</button><button data-v="latihan">Latihan</button><button data-v="simulasi">Simulasi</button><button data-v="skor">Skor</button><button data-v="jalur">Jadwal</button></div></nav>
+<style>
+.hero{margin-top:18px;padding:clamp(20px,4vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+.hero h1{margin-bottom:10px}.bub{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.bub li{aspect-ratio:1;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--pk);background:var(--cell);box-shadow:inset 1px 1.5px 1px var(--hi);font-weight:500}
+.bub li.d{background:var(--pk);color:var(--on);box-shadow:inset 1px 2px 2px #ffffff80}.bub li.t{outline:3px solid var(--ink);outline-offset:1px;font-weight:800}.bub li.x{opacity:.4}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.blk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.blk .c{width:36px;min-height:36px;height:36px;padding:0;border-radius:50%}.blk .c[aria-pressed=true]{background:var(--pk);color:var(--on)}
+@media(max-width:560px){.blk{grid-template-columns:44px minmax(0,1fr)}.blk>.row{grid-column:2}}
+.note{background:var(--cell);padding:20px;border-radius:24px;box-shadow:inset 1.5px 1.5px 1px var(--hi),inset -1px -1px 1px var(--lo)}.note ul{margin:8px 0 0;padding-left:20px}.note li{margin:4px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
+.tp{background:none;box-shadow:none;display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;color:var(--ink);font-weight:500}.tp b{color:var(--pk);flex:none}
+.q{font-size:19px;line-height:1.5;white-space:pre-line}.op{display:grid;gap:10px}.op button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:22px;color:var(--ink);font-weight:500;padding:10px 12px}
+.op i{font-style:normal;width:32px;height:32px;border:1.5px solid var(--pk);border-radius:50%;display:grid;place-items:center;color:var(--pk);font-weight:700}.op .on i{background:var(--pk);color:var(--on)}.op .on{border-color:var(--pk)}
+.op .yes{border:2px solid var(--ok)}.op .yes i{background:var(--ok);border-color:var(--ok);color:var(--bg)}.op.f{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.op button:disabled{opacity:1}
+.fig{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fig svg,.mx svg{background:var(--cell);border-radius:16px}.fig svg{width:72px;height:72px;border:1px solid var(--line)}.mx{display:grid;grid-template-columns:repeat(3,72px);gap:6px}.mx svg{width:72px;height:72px;border:1px solid var(--line)}.op svg{width:56px;height:56px}.qq{border-radius:16px;width:72px;height:72px;border:2px dashed var(--pk);display:grid;place-items:center;font-weight:800;color:var(--pk);font-size:26px}
+.num{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.num button{padding:0;font-size:14px;border-color:var(--line);color:var(--ink)}.num .a{background:var(--pk);color:var(--on)}.num .fl{border:2.5px solid var(--ink)}.num .cur{outline:3px solid var(--ink);outline-offset:1px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:10px;align-items:center;margin:9px 0}.bar div{height:20px;background:var(--tint);position:relative;border-radius:99px;box-shadow:inset 0 2px 5px var(--sh)}.bar div i{position:absolute;inset:0 auto 0 0;background:var(--pk);border-radius:99px;box-shadow:inset 0 3px 3px #ffffff73}.bar div u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink)}
+.big{font-size:44px;font-weight:800;line-height:1;color:var(--pk)}ol.jd{list-style:none;padding:0;margin:0}ol.jd li{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}ol.jd .now{background:var(--tint);font-weight:700;border-radius:18px;padding-inline:14px}
+label.ck{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:flex-start}label.ck input{width:22px;height:22px;accent-color:var(--pk);flex:none}
+</style>
+<div class="w"><div class="hero gl" id="hero"><div><h1 id="hd">Rutin 60 menit menuju SKD</h1><p id="hs">Satu lingkaran terisi untuk setiap hari belajar.</p></div><ol class="bub" id="bub" aria-label="Kalender belajar sampai SKD"></ol></div></div>
+<main class="w"><section id="app" class="gl"><p class="m">Menyiapkan misi hari ini…</p></section><p class="m s" id="sync" style="margin-top:28px"></p></main>
+<script src="bank.js"></script>
+<script src="app.js"></script>
+<script>{
+// tetesan kaca yang meluncur ke menu aktif
+const nav=document.querySelector('nav'),box=document.getElementById('nav'),drop=document.getElementById('drop');
+const slide=()=>{const b=box.querySelector('[aria-current]');drop.style.opacity=b?1:0;if(b){drop.style.width=b.offsetWidth+'px';drop.style.transform=`translateX(${b.offsetLeft}px)`}};
+new MutationObserver(slide).observe(box,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+// pembiasan tepi kaca: hanya Chrome/Edge/Android, browser lain memakai blur biasa
+const chromium=navigator.userAgentData?.brands?.some(b=>b.brand=='Chromium');
+const lens=()=>{const w=nav.offsetWidth,h=nav.offsetHeight,r=h/2;if(!w||!h)return;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h);for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k+=4){const cx=Math.min(Math.max(i,r),w-r),dx=i-cx,dy=j-r,l=Math.hypot(dx,dy)||1,e=Math.min(1,l/r)**4;d.data[k]=128-dx/l*e*127;d.data[k+1]=128-dy/l*e*127;d.data[k+3]=255}x.putImageData(d,0,0);const m=document.getElementById('lensmap');m.setAttribute('width',w);m.setAttribute('height',h);m.setAttribute('href',c.toDataURL());nav.classList.add('lens')};
+const ro=new ResizeObserver(()=>{slide();if(chromium)lens()});ro.observe(nav);document.fonts?.ready.then(slide);
+}</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
